@@ -6,10 +6,11 @@
 
 declare(strict_types=1);
 
-namespace Foresi\Banking\Infrastructure\Column;
+namespace Foresi\Banking\Integration\Ui\Column;
 
 use Foresi\Banking\Application\View\FirmBankAccountLists;
 use Foresi\Banking\Domain\BankFeed;
+use Foresi\Banking\Infrastructure\Column\FirmBankAccountRow;
 use Foresi\Shared\Domain\View\AttributeType;
 use Foresi\Ui\Contract\Attribute;
 use Foresi\Ui\Contract\DataSource;

@@ -46,7 +46,7 @@
                         <twig:Ui:FilterBar :id="t.id ~ '-filters'" :search="t.search" :action="path('app_firm_bank')" :keep="t.keep"
                             :conditions="t.chips" :quick="t.quick" :viewBar="t.viewBar" :builder="t.builder" :empty="t.rows is empty">
                         </twig:Ui:FilterBar>
-                        <twig:Ui:DataTable :caption="'bank.account.card.accounts'|trans" :columns="t.columns" :rows="t.rows" :resizable="true" :widthsParam="t.widthsParam" :actionToken="csrf_token(constant('Foresi\\Banking\\Infrastructure\\Controller\\FirmBankController::ACTION_TOKEN'))">
+                        <twig:Ui:DataTable :caption="'bank.account.card.accounts'|trans" :columns="t.columns" :rows="t.rows" :resizable="true" :widthsParam="t.widthsParam" :actionToken="csrf_token(constant('Foresi\\Banking\\Integration\\Ui\\Controller\\FirmBankController::ACTION_TOKEN'))">
                             <twig:block name="empty">
                                 <twig:Ui:EmptyState icon="search" :title="'bank.account.empty.filtered_title'|trans">
                                     <twig:Ui:Button :href="t.resetHref">{{ 'bank.account.empty.reset'|trans }}</twig:Ui:Button>
@@ -60,7 +60,7 @@
         {% else %}
             {% if pairs %}
                 <form id="bank-pairing" method="post" action="{{ pairingAction }}" class="grid grid-cols-1 gap-4" novalidate>
-                    <input type="hidden" name="_token" value="{{ csrf_token(constant('Foresi\\Banking\\Infrastructure\\Controller\\FirmBankController::PAIRING_TOKEN')) }}">
+                    <input type="hidden" name="_token" value="{{ csrf_token(constant('Foresi\\Banking\\Integration\\Ui\\Controller\\FirmBankController::PAIRING_TOKEN')) }}">
                     <twig:Ui:Card :title="'bank.account.pairing.card'|trans" icon="link-2">
                         <div class="grid gap-4">
                             <twig:Ui:Checkbox name="autoPairing" id="autoPairing" value="1" :checked="autoPairing" :label="'bank.account.pairing.auto'|trans" :help="'bank.account.pairing.auto_help'|trans" />

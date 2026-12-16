@@ -6,7 +6,7 @@
 
 declare(strict_types=1);
 
-namespace Foresi\Banking\Infrastructure\Column;
+namespace Foresi\Banking\Integration\Ui\Column;
 
 use Foresi\Banking\Application\MovementRow;
 use Foresi\Banking\Application\PaymentPairing;

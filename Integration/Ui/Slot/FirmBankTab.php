@@ -6,7 +6,7 @@
 
 declare(strict_types=1);
 
-namespace Foresi\Banking\Infrastructure\Slot;
+namespace Foresi\Banking\Integration\Ui\Slot;
 
 use Foresi\Party\Contract\FirmTabs;
 use Foresi\Ui\Contract\Slot\SlotItem;

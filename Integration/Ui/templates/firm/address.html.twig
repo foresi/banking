@@ -48,7 +48,7 @@
     </div>
     {% if not account.hasFeed and unavailable is null %}
         <form method="post" id="bank-address-form" action="{{ account.url }}" hidden>
-            <input type="hidden" name="_token" value="{{ csrf_token(constant('Foresi\\Banking\\Infrastructure\\Controller\\FirmBankController::ADDRESS_TOKEN')) }}">
+            <input type="hidden" name="_token" value="{{ csrf_token(constant('Foresi\\Banking\\Integration\\Ui\\Controller\\FirmBankController::ADDRESS_TOKEN')) }}">
         </form>
     {% endif %}
 {% endblock %}

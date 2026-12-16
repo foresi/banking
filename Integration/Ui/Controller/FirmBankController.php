@@ -6,7 +6,7 @@
 
 declare(strict_types=1);
 
-namespace Foresi\Banking\Infrastructure\Controller;
+namespace Foresi\Banking\Integration\Ui\Controller;
 
 use Doctrine\DBAL\Exception\UniqueConstraintViolationException;
 use Foresi\Banking\Application\AddressRefusal;
@@ -23,8 +23,8 @@ use Foresi\Banking\Application\TrustChecks;
 use Foresi\Banking\Application\View\FirmBankAccountLists;
 use Foresi\Banking\Contract\MovementTrust;
 use Foresi\Banking\Domain\BankFeed;
-use Foresi\Banking\Infrastructure\Column\FirmBankAccountColumns;
 use Foresi\Banking\Infrastructure\Column\FirmBankAccountRow;
+use Foresi\Banking\Integration\Ui\Column\FirmBankAccountColumns;
 use Foresi\Identity\Application\OwnerCheck;
 use Foresi\Mail\Contract\AddressIssuer;
 use Foresi\Mail\Contract\AddressUnavailable;
@@ -43,9 +43,9 @@ use Foresi\Shared\Application\View\ListSlot;
 use Foresi\Shared\Domain\Currencies;
 use Foresi\Shared\Domain\Currency;
 use Foresi\Shared\Infrastructure\View\FilterSheet;
+use Foresi\Ui\Contract\ListTables;
 use Foresi\Ui\Contract\Opens;
 use Foresi\Ui\Contract\WorkingState;
-use Foresi\Ui\View\ListTable;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Request;
@@ -92,7 +92,7 @@ final class FirmBankController extends AbstractController
         private readonly TranslatorInterface $translator,
         private readonly TrustChecks $checks,
         private readonly FirmBankAccountLists $lists,
-        private readonly ListTable $listTable,
+        private readonly ListTables $listTable,
         private readonly FilterSheet $filterSheet,
     ) {
     }

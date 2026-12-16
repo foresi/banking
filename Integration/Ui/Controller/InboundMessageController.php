@@ -6,7 +6,7 @@
 
 declare(strict_types=1);
 
-namespace Foresi\Banking\Infrastructure\Controller;
+namespace Foresi\Banking\Integration\Ui\Controller;
 
 use Foresi\Banking\Application\AcceptRefused;
 use Foresi\Banking\Application\AcceptRejectedMessage;
@@ -22,6 +22,7 @@ use Foresi\Banking\Contract\MovementTrust;
 use Foresi\Banking\Contract\NotificationLines;
 use Foresi\Banking\Domain\InboundMessage;
 use Foresi\Banking\Domain\InboundStatus;
+use Foresi\Banking\Infrastructure\Controller\BankText;
 use Foresi\Identity\Contract\StaffCheck;
 use Foresi\Mail\Contract\AddressIssuer;
 use Foresi\Mail\Contract\MailMessageView;

@@ -6,7 +6,7 @@
 
 declare(strict_types=1);
 
-namespace Foresi\Banking\Infrastructure\Controller;
+namespace Foresi\Banking\Integration\Ui\Controller;
 
 use Foresi\Banking\Application\StatementChain;
 use Foresi\Banking\Application\StatementGap;
@@ -14,6 +14,7 @@ use Foresi\Banking\Application\View\StatementLists;
 use Foresi\Banking\Contract\StatementGapKind;
 use Foresi\Banking\Domain\ReceivedStatement;
 use Foresi\Banking\Infrastructure\Column\StatementRow;
+use Foresi\Banking\Infrastructure\Controller\BankText;
 use Foresi\Shared\Domain\Money;
 use Foresi\Ui\Contract\WorkingState;
 use Symfony\Contracts\Translation\TranslatorInterface;

@@ -6,7 +6,7 @@
 
 declare(strict_types=1);
 
-namespace Foresi\Banking\Infrastructure\Controller;
+namespace Foresi\Banking\Integration\Ui\Controller;
 
 use Foresi\Banking\Application\Allocation;
 use Foresi\Banking\Application\BankMovements;
@@ -35,25 +35,26 @@ use Foresi\Banking\Domain\BankMovement;
 use Foresi\Banking\Domain\MovementState;
 use Foresi\Banking\Domain\ReceivedStatement;
 use Foresi\Banking\Domain\UnmatchedReason;
-use Foresi\Banking\Infrastructure\Column\MovementColumns;
-use Foresi\Banking\Infrastructure\Column\StatementColumns;
 use Foresi\Banking\Infrastructure\Column\StatementRow;
+use Foresi\Banking\Infrastructure\Controller\BankText;
 use Foresi\Banking\Infrastructure\View\BankMovementViews;
+use Foresi\Banking\Integration\Ui\Column\MovementColumns;
+use Foresi\Banking\Integration\Ui\Column\StatementColumns;
 use Foresi\Identity\Contract\StaffCheck;
 use Foresi\Mail\Contract\AddressIssuer;
 use Foresi\Shared\Application\View\FilterRows;
 use Foresi\Shared\Application\View\ListSlot;
-use Foresi\Shared\Application\View\ListTables;
 use Foresi\Shared\Application\View\ListView;
 use Foresi\Shared\Application\View\ListViews;
 use Foresi\Shared\Application\View\ViewFilter;
 use Foresi\Shared\Application\View\WorkingFilter;
 use Foresi\Shared\Domain\Money;
 use Foresi\Shared\Infrastructure\View\FilterSheet;
-use Foresi\Ui\Column\RememberedDisplay;
+use Foresi\Ui\Contract\ListTables;
+use Foresi\Ui\Contract\RememberedDisplays;
+use Foresi\Ui\Contract\ViewBars;
 use Foresi\Ui\Contract\WorkingDisplay;
 use Foresi\Ui\Contract\WorkingState;
-use Foresi\Ui\View\ViewBar;
 use Psr\Clock\ClockInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\InputBag;
@@ -122,13 +123,12 @@ final class BankMovementController extends AbstractController
         private readonly ClockInterface $clock,
         private readonly BankMovementViews $views,
         private readonly MovementColumns $movementColumns,
-        private readonly RememberedDisplay $rememberedDisplay,
-        private readonly ViewBar $viewBar,
+        private readonly RememberedDisplays $rememberedDisplay,
+        private readonly ViewBars $viewBar,
         private readonly FilterSheet $filterSheet,
         private readonly ReceivedStatements $statements,
         private readonly StatementRows $statementRows,
         private readonly StatementLists $statementLists,
-        /** @var ListTables<WorkingState> */
         private readonly ListTables $listTable,
     ) {
     }

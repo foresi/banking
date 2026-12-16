@@ -50,7 +50,7 @@
         data-pair-sum-minor-units-value="{{ movement.amount.currency.minorUnits }}"
         {%- if limit is not null %} data-pair-sum-limit-value="{{ limit }}"{% endif %}
         {%- if checkFirst %} data-pair-sum-fill-value="false"{% endif %}>
-        <input type="hidden" name="_token" value="{{ csrf_token(constant('Foresi\\Banking\\Infrastructure\\Controller\\BankMovementController::ACTION_TOKEN')) }}">
+        <input type="hidden" name="_token" value="{{ csrf_token(constant('Foresi\\Banking\\Integration\\Ui\\Controller\\BankMovementController::ACTION_TOKEN')) }}">
         <input type="hidden" name="return" value="{{ return }}">
 
         {% if errors.form is defined %}

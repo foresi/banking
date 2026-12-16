@@ -6,9 +6,10 @@
 
 declare(strict_types=1);
 
-namespace Foresi\Banking\Infrastructure\Column;
+namespace Foresi\Banking\Integration\Ui\Column;
 
 use Foresi\Banking\Application\View\StatementLists;
+use Foresi\Banking\Infrastructure\Column\StatementRow;
 use Foresi\Banking\Infrastructure\Controller\BankText;
 use Foresi\Shared\Domain\Money;
 use Foresi\Shared\Domain\View\AttributeType;
